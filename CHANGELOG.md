@@ -4,6 +4,23 @@ What changed in each spork release, newest first. Install or upgrade with
 `brew upgrade spork`, or download from the
 [releases page](https://github.com/kkrivera/spork/releases).
 
+## [1.4.0] - 2026-12-11
+
+### Added
+
+- core: add the shell integration and a preferences file
+- cli: add a Terminal target to create's open offer and workspace open
+
+### Changed
+
+- homebrew: install the fish shell integration with the formula
+- core: record when a workspace was last used, and list by recent use
+- cli, mcp: list workspaces most recently used first
+- core: say when each workspace was last used or created
+- cli: show when each workspace was last used in list and the pickers
+- prompts: line every option's hint up in one column
+- cli: show the workspace pickers' time and location as two columns
+
 ## [1.3.3] - 2026-11-17
 
 ### Maintenance
@@ -211,6 +228,7 @@ What changed in each spork release, newest first. Install or upgrade with
 - release: build every binary target from 2 jobs instead of 4
 - release: push bump tag with a GitHub App token
 
+[1.4.0]: https://github.com/kkrivera/spork/releases/tag/v1.4.0
 [1.3.3]: https://github.com/kkrivera/spork/releases/tag/v1.3.3
 [1.3.2]: https://github.com/kkrivera/spork/releases/tag/v1.3.2
 [1.3.1]: https://github.com/kkrivera/spork/releases/tag/v1.3.1
