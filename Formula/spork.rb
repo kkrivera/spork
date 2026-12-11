@@ -1,38 +1,38 @@
 class Spork < Formula
   desc "Manage git-worktree-based workspaces spanning multiple independent repos"
   homepage "https://github.com/kkrivera/spork"
-  version "1.3.3"
+  version "1.4.0"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/kkrivera/spork/releases/download/v1.3.3/spork-1.3.3-darwin-arm64.tar.gz"
-      sha256 "875c6520db71b16fd54ca026c7100c989a62f1b75a962c79265d89dbde2b6f57"
+      url "https://github.com/kkrivera/spork/releases/download/v1.4.0/spork-1.4.0-darwin-arm64.tar.gz"
+      sha256 "cb9f6103a30c80bedc253a0298229ee260d9a8c8fa47cfee9cba2868baa2a9d4"
 
       resource "spork-mcp" do
-        url "https://github.com/kkrivera/spork/releases/download/v1.3.3/spork-mcp-1.3.3-darwin-arm64.tar.gz"
-        sha256 "d101860972bb7d7147178e3c27565c431c6ac6d0712b95cacc2349d3c1dce5d1"
+        url "https://github.com/kkrivera/spork/releases/download/v1.4.0/spork-mcp-1.4.0-darwin-arm64.tar.gz"
+        sha256 "5cc085d66abc89171aad3020e194d7805b9e905b616aa75c3fac2a9cc71c7a96"
       end
     end
     on_intel do
-      url "https://github.com/kkrivera/spork/releases/download/v1.3.3/spork-1.3.3-darwin-x64.tar.gz"
-      sha256 "4867b30458c383f73c0cff970b132be37fa231e849b26fcf85530238223d41c5"
+      url "https://github.com/kkrivera/spork/releases/download/v1.4.0/spork-1.4.0-darwin-x64.tar.gz"
+      sha256 "cdd001cc298235da64d819d266e6dd0e08096ec816025339e5d0e01c23cbadc8"
 
       resource "spork-mcp" do
-        url "https://github.com/kkrivera/spork/releases/download/v1.3.3/spork-mcp-1.3.3-darwin-x64.tar.gz"
-        sha256 "305c4f93db6effb7ead0ef0891c9618fa619d699ba2d29ac0804189140099236"
+        url "https://github.com/kkrivera/spork/releases/download/v1.4.0/spork-mcp-1.4.0-darwin-x64.tar.gz"
+        sha256 "4d4c5d3268887ad3242e5610f97f062119f4ac13a93ddde707d7c0b0df3e27ac"
       end
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/kkrivera/spork/releases/download/v1.3.3/spork-1.3.3-linux-x64.tar.gz"
-      sha256 "ff9456291d2ab9be5b79a4c55c9e3669c0ae8effdf3fa78e3642ffd5df350397"
+      url "https://github.com/kkrivera/spork/releases/download/v1.4.0/spork-1.4.0-linux-x64.tar.gz"
+      sha256 "e4819b26726158f5687d122cfcb87b32752d6400413337d39a81c0d6c600fdd9"
 
       resource "spork-mcp" do
-        url "https://github.com/kkrivera/spork/releases/download/v1.3.3/spork-mcp-1.3.3-linux-x64.tar.gz"
-        sha256 "d0e5bfbc52d002dc73c6b673e76b422a2ad1c6e4a7ca3065b43a2e126114dec1"
+        url "https://github.com/kkrivera/spork/releases/download/v1.4.0/spork-mcp-1.4.0-linux-x64.tar.gz"
+        sha256 "98b7bd34e58ffa2927670901fe648bad4f739a29a3064ca30ca8e06ac446996b"
       end
     end
   end
@@ -43,11 +43,18 @@ class Spork < Formula
   def install
     bin.install "spork"
     resource("spork-mcp").stage { bin.install "spork-mcp" }
+
+    # fish loads functions from vendor_functions.d the first time they're
+    # called, so fish users get the shell integration (Terminal changes the
+    # current shell's folder) with no setup. zsh and bash need a line in
+    # their startup file instead, which spork offers to add.
+    (share/"fish/vendor_functions.d/spork.fish").write Utils.safe_popen_read(bin/"spork", "shell-init", "fish")
   end
 
   test do
     assert_match "Manage git-worktree-based workspaces", shell_output("#{bin}/spork --help")
     # spork-mcp is a stdio server that waits for a client, so just check it was installed.
     assert_predicate bin/"spork-mcp", :executable?
+    assert_match "function spork", (share/"fish/vendor_functions.d/spork.fish").read
   end
 end
